@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salud Mental</title>
+
+    <style>
+        /* ---------------------- ESTILOS GENERALES ---------------------- */
+        :root {
+            --fondo-claro: #f5f5f5;
+            --fondo-oscuro: #1a1a1a;
+            --texto-claro: #1a1a1a;
+            --texto-oscuro: #ffffff;
+            --primario: #4a90e2;
+            --secundario: #6ab8ee;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: var(--fondo-claro);
+            color: var(--texto-claro);
+            transition: 0.3s;
+        }
+
+        body.oscuro {
+            background-color: var(--fondo-oscuro);
+            color: var(--texto-oscuro);
+        }
+
+        header {
+            padding: 20px;
+            text-align: center;
+            background: var(--primario);
+            color: white;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* ---------------------- BARRA DE BUSQUEDA ---------------------- */
+        .busqueda {
+            width: 80%;
+            margin: 20px auto;
+            text-align: center;
+        }
+
+        .busqueda input {
+            width: 60%;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #aaa;
+        }
+
+        /* ---------------------- PODCAST ---------------------- */
+        .podcast-container {
+            width: 80%;
+            margin: auto;
+        }
+
+        .podcast-item {
+            background: rgba(0,0,0,0.05);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        body.oscuro .podcast-item {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* ---------------------- CARRUSEL ---------------------- */
+        .carousel {
+            width: 90%;
+            margin: auto;
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            padding: 20px;
+            scroll-behavior: smooth;
+        }
+
+        .reel {
+            min-width: 200px;
+            height: 300px;
+            border-radius: 15px;
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .reel:hover {
+            transform: scale(1.08);
+        }
+
+        /* ---------------------- ENFERMEDADES ---------------------- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            width: 90%;
+            margin: auto;
+        }
+
+        .enfer-card {
+            background: rgba(0,0,0,0.07);
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .enfer-card:hover {
+            background: var(--secundario);
+            color: white;
+        }
+
+        .enfer-card img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* ---------------------- CUESTIONARIO ---------------------- */
+        .formulario {
+            width: 80%;
+            margin: 50px auto;
+            padding: 20px;
+            background: rgba(0,0,0,0.05);
+            border-radius: 15px;
+        }
+
+        body.oscuro .formulario {
+            background: rgba(255,255,255,0.1);
+        }
+
+        label, input, textarea {
+            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: var(--primario);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: var(--secundario);
+        }
+
+        /* ---------------------- MODO OSCURO ---------------------- */
+        #modoBtn {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            padding: 12px 18px;
+            background: black;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Salud Mental</h1>
+    <p>La salud mental es un estado de bienestar emocional, psicológico y social que influye en cómo pensamos, sentimos y actuamos.</p>
+</header>
+
+<!-- Barra de búsqueda -->
+<div class="busqueda">
+    <input type="text" placeholder="Buscar información...">
+</div>
+
+<h2>🎧 Podcasts informativos</h2>
+<div class="podcast-container">
+    <div class="podcast-item">
+        <strong>Qué es la Meditación</strong>
+        <audio controls src="https://www.clinicadepsicologiadalinde.com.mx/app/download/11588296577/114QU%C3%89%2BES%2BLA%2BMEDITACI%C3%93N%2B22%2Bnov%2B2018.mp3?t=1632422446"></audio>
+    </div>
+
+    <div class="podcast-item">
+        <strong>La soledad</strong>
+        <audio controls src="https://www.clinicadepsicologiadalinde.com.mx/app/download/11902420177/18%2Bde%2BJunio%2BSoledad%2Bpodcast.mp3?t=1632422446"></audio>
+    </div>
+
+    <div class="podcast-item">
+        <strong>Emoción del miedo</strong>
+        <audio controls src="https://www.clinicadepsicologiadalinde.com.mx/app/download/11901772377/Emocion%2Bdel%2Bmiedo%2Bpodcast.mp3?t=1632422446"></audio>
+    </div>
+
+    <div class="podcast-item">
+        <strong>Trastornos alimenticios</strong>
+        <audio controls src="https://www.clinicadepsicologiadalinde.com.mx/app/download/11589865177/70TRASTORNOS%2BALIMENTICIOS%2B18%2Benero%2B2018.mp3?t=1632422446"></audio>
+    </div>
+
+    <div class="podcast-item">
+        <strong>Salud mental y redes sociales</strong>
+        <audio controls src="https://www.radiomariasp.org/wp-content/uploads/2023/09/Santos-en-Entrenamiento-61.mp3"></audio>
+    </div>
+</div>
+
+<h2>🎥 Reels informativos</h2>
+<div class="carousel">
+    <div class="reel" style="background-image: url('https://i.imgur.com/qKQZ9Fh.jpeg');" onclick="alert('Ansiedad: puede causar tensión, miedo y nerviosismo.')"></div>
+    <div class="reel" style="background-image: url('https://i.imgur.com/5Yt8cLe.jpeg');" onclick="alert('Depresión: afecta estado de ánimo, energía y motivación.')"></div>
+    <div class="reel" style="background-image: url('https://i.imgur.com/6Mv1mIi.jpeg');" onclick="alert('Estrés: respuesta física y mental ante situaciones demandantes.')"></div>
+</div>
+
+<h2>📌 Enfermedades mentales</h2>
+<div class="grid">
+    <div class="enfer-card" onclick="alert('Ansiedad: preocupación excesiva y síntomas físicos.')">
+        <img src="https://i.imgur.com/8pQeE3S.jpeg">
+        Ansiedad
+    </div>
+    <div class="enfer-card" onclick="alert('Depresión: tristeza persistente y pérdida de interés.')">
+        <img src="https://i.imgur.com/gTf1tTu.jpeg">
+        Depresión
+    </div>
+    <div class="enfer-card" onclick="alert('Bipolaridad: cambios extremos de ánimo.')">
+        <img src="https://i.imgur.com/FV6maZI.jpeg">
+        Bipolaridad
+    </div>
+    <div class="enfer-card" onclick="alert('TOC: pensamientos intrusivos y conductas repetitivas.')">
+        <img src="https://i.imgur.com/Qjjl0zB.jpeg">
+        TOC
+    </div>
+    <div class="enfer-card" onclick="alert('TEPT: estrés después de un evento traumático.')">
+        <img src="https://i.imgur.com/9gcCM8h.jpeg">
+        TEPT
+    </div>
+    <div class="enfer-card" onclick="alert('TDAH: dificultad para concentrarse e hiperactividad.')">
+        <img src="https://i.imgur.com/Hq0RUhz.jpeg">
+        TDAH
+    </div>
+    <div class="enfer-card" onclick="alert('Autismo: condición del neurodesarrollo.')">
+        <img src="https://i.imgur.com/qZo0iJH.jpeg">
+        Autismo
+    </div>
+    <div class="enfer-card" onclick="alert('Esquizofrenia: alteración en la percepción y pensamiento.')">
+        <img src="https://i.imgur.com/CELvWg2.jpeg">
+        Esquizofrenia
+    </div>
+    <div class="enfer-card" onclick="alert('Fobias: miedos intensos a situaciones específicas.')">
+        <img src="https://i.imgur.com/QFortYB.jpeg">
+        Fobias
+    </div>
+    <div class="enfer-card" onclick="alert('Trastorno alimenticio: preocupación extrema por comida y peso.')">
+        <img src="https://i.imgur.com/IcV8PNC.jpeg">
+        Alimenticios
+    </div>
+</div>
+
+<!-- Cuestionario -->
+<h2>📝 Cuestionario</h2>
+<div class="formulario">
+    <label>Nombre:</label>
+    <input type="text">
+
+    <label>¿Cómo te sientes emocionalmente hoy?</label>
+    <textarea></textarea>
+
+    <label>¿Has experimentado ansiedad o estrés recientemente?</label>
+    <input type="text">
+
+    <button>Enviar respuestas</button>
+</div>
+
+<!-- Botón modo oscuro -->
+<button id="modoBtn" onclick="document.body.classList.toggle('oscuro')">Modo</button>
+
+</body>
+</html>
